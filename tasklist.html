@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chlidcontainer{
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+
+        input{
+            width: 70%;
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button{
+            padding: 10px 15px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background-color: darkblue;
+        }
+
+        ul{
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        li{
+            background-color: #eeeeee;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+    </style>
+    <div class="container">
+        <div class="chlidcontainer">
+            <input type="text" id="input">
+            <button onclick="enter()">add</button>
+            <ul id="listitem">
+            </ul>
+        </div>
+    </div>
+
+    <script>
+      var input = document.querySelector('#input')
+      var list = document.querySelector('#listitem')
+
+      function enter(){
+        var item = document.createElement('li')
+        item.innerHTML = input.value + "<button onclick='update(event)'>delect</button>"
+        list.append(item)
+      }
+
+      function update(event){
+        event.target.parentElement.remove()
+      }
+       
+    </script>
+</body>
+</html>
